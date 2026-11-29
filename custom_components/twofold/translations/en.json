@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Twofold",
+        "description": "Choose the two people who will get the daily question. Each must be a person with a Home Assistant login, because that login is what keeps their answers private.",
+        "data": {
+          "partner_a": "First partner",
+          "partner_b": "Second partner"
+        }
+      }
+    },
+    "error": {
+      "same_person": "Choose two different people."
+    },
+    "abort": {
+      "single_instance_allowed": "Twofold is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Twofold",
+        "menu_options": {
+          "partners": "Partners and phones",
+          "questions": "Questions",
+          "notifications": "Notifications"
+        }
+      },
+      "partners": {
+        "title": "Partners and phones",
+        "description": "Twofold finds each partner's phone from their person. Choose one here only if it picks the wrong one.",
+        "data": {
+          "partner_a": "First partner",
+          "notify_a": "First partner's phone",
+          "partner_b": "Second partner",
+          "notify_b": "Second partner's phone"
+        }
+      },
+      "questions": {
+        "title": "Questions",
+        "data": {
+          "question_time": "Time the daily question arrives",
+          "categories": "Kinds of built-in questions to ask",
+          "allow_skip": "Allow swapping today's question once, before anyone answers",
+          "custom_enabled": "Let partners add their own questions",
+          "custom_min_days": "Shortest wait before an added question can come up (days)",
+          "custom_max_days": "Longest wait before an added question can come up (days)"
+        },
+        "data_description": {
+          "custom_enabled": "An added question waits a random number of days, then turns up like any other. Twofold does not record who wrote it."
+        }
+      },
+      "notifications": {
+        "title": "Notifications",
+        "data": {
+          "notify_new": "Notify both phones when the daily question arrives",
+          "notify_show_text": "Show the question itself in the notification",
+          "notify_reply": "Allow answering straight from the notification",
+          "notify_partner": "Tell you when your partner has answered and you have not",
+          "notify_reveal": "Tell you when both answers are in",
+          "reminder_enabled": "Evening reminder for whoever has not answered",
+          "reminder_time": "Reminder time",
+          "dashboard_path": "Page to open when a notification is tapped"
+        },
+        "data_description": {
+          "notify_show_text": "Switch this off if the question should not appear on a lock screen. Answering from the notification then switches off too.",
+          "dashboard_path": "For example /lovelace/twofold. Leave empty to open the app as usual."
+        }
+      }
+    },
+    "error": {
+      "same_person": "Choose two different people."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Today",
+        "state": {
+          "no_question": "No question yet",
+          "waiting": "Waiting for both",
+          "one_answered": "One has answered",
+          "both_answered": "Both have answered"
+        }
+      }
+    }
+  },
+  "services": {
+    "send_test": {
+      "name": "Send test notification",
+      "description": "Sends one partner the current question's notification, exactly as the daily one arrives. Nobody else is notified.",
+      "fields": {
+        "partner": {
+          "name": "Partner",
+          "description": "Who gets the test. Leave empty to send it to yourself."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+send_test:
+  fields:
+    partner:
+      required: false
+      selector:
+        entity:
+          domain: person
